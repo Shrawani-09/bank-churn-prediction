@@ -1,154 +1,64 @@
-\# 🏦 Bank Customer Churn Prediction
+# 🏦 Bank Customer Churn Prediction
 
+> Predicting which bank customers will leave — before they do.
 
+![Python](https://img.shields.io/badge/Python-3.13-blue) ![MySQL](https://img.shields.io/badge/Database-MySQL-orange) ![ML](https://img.shields.io/badge/ML-Random%20Forest-green) ![Streamlit](https://img.shields.io/badge/App-Streamlit-red)
 
-An end-to-end data science project predicting which bank customers are likely to leave, built with Python, MySQL, Machine Learning, and deployed as a live web app.
+---
 
+## 🚀 What This Project Does
 
+A bank loses **20% of its customers every year**. This end-to-end project predicts which customers are about to leave — and tells the business exactly why, so they can act before it's too late.
 
-\## 🔴 Live Demo
+---
 
-👉 \[Run the app locally with Streamlit]
+## 🎯 Key Business Findings
 
+| Insight | Finding |
+|---------|---------|
+| 🇩🇪 Highest churn country | Germany — 32.4% churn rate |
+| 👴 Highest risk age group | Age 46-60 — 51.1% churn rate |
+| 👩 Gender gap | Women churn 52% more than men |
+| 💰 Revenue at risk | High balance customers being poached |
+| 📉 Biggest protective factor | Having multiple products |
 
+---
 
-\## 📊 Project Overview
+## 📈 Model Results
 
-Customer churn costs banks millions in lost revenue annually. This project builds a complete ML pipeline that:
+| Model | ROC-AUC | Accuracy |
+|-------|---------|----------|
+| Logistic Regression | 0.786 | 73.2% |
+| **Random Forest ✅** | **0.852** | **86.0%** |
+| XGBoost | 0.833 | 81.9% |
 
-\- Identifies customers at risk of leaving (with 85.2% ROC-AUC)
+---
 
-\- Explains WHY each customer is at risk (SHAP explainability)
+## 🛠️ Tech Stack
 
-\- Provides actionable business recommendations per customer
+`Python` `MySQL` `Pandas` `Scikit-learn` `XGBoost` `SHAP` `Streamlit` `Git`
 
-\- Delivers insights through SQL business analysis
+---
 
+## 🔍 Top Features (SHAP Explainability)
 
+1. 🥇 **Age** — older customers churn significantly more
+2. 🥈 **Number of products** — single product = high risk
+3. 🥉 **Age x Inactivity** — custom engineered feature
+4. 🌍 **Germany** — strongest geographic signal
+5. 💳 **Credit score** — lower score = higher churn risk
 
-\## 🎯 Key Findings
+---
 
-\- \*\*Germany\*\* has 2x the churn rate of France and Spain (32.4%)
+## 💡 Business Impact
 
-\- \*\*Age 46-60\*\* is the highest risk group — 51.1% churn rate
+The model can save an estimated **$174,000/month** by identifying at-risk customers early and triggering targeted retention campaigns.
 
-\- \*\*Female customers\*\* churn more than male (25.1% vs 16.5%)
+---
 
-\- \*\*Inactive customers\*\* with single products are highest risk
+## 🚀 How to Run
 
-\- High-value customers (balance >$200K) are being poached by competitors
-
-
-
-\## 🛠️ Tech Stack
-
-| Area | Tools |
-
-|------|-------|
-
-| Database | MySQL, MySQL Workbench |
-
-| Data Analysis | Python, Pandas, NumPy |
-
-| Visualisation | Matplotlib, Seaborn |
-
-| Machine Learning | Scikit-learn, XGBoost |
-
-| Explainability | SHAP |
-
-| Web App | Streamlit |
-
-| Version Control | Git, GitHub |
-
-
-
-\## 📁 Project Structure
-
-bank-churn-prediction/
-
-├── data/                        Dataset and cleaned CSV
-
-├── notebooks/                   Jupyter notebooks
-
-│   └── EDA\_Churn\_Analysis.ipynb
-
-├── models/                      Saved ML models
-
-│   ├── churn\_model.pkl
-
-│   └── feature\_names.pkl
-
-├── sql/                         SQL business queries
-
-├── app.py                       Streamlit web app
-
-└── load\_data.py                 MySQL data loader
-
-
-
-\## 📈 Model Performance
-
-| Model | Accuracy | ROC-AUC | Precision | Recall |
-
-|-------|----------|---------|-----------|--------|
-
-| Logistic Regression | 73.2% | 0.786 | 0.405 | 0.681 |
-
-| Random Forest ✅ | 86.0% | 0.852 | 0.784 | 0.428 |
-
-| XGBoost | 81.9% | 0.833 | 0.549 | 0.624 |
-
-
-
-\## 🔍 Top Predictive Features (SHAP)
-
-1\. \*\*Age\*\* — older customers churn significantly more
-
-2\. \*\*Number of products\*\* — single product customers are high risk
-
-3\. \*\*Age × Inactivity\*\* — engineered feature, 3rd most important
-
-4\. \*\*Geography (Germany)\*\* — strongest geographic churn signal
-
-5\. \*\*Credit score\*\* — lower scores correlate with higher churn
-
-
-
-\## 🚀 How to Run
-
-```bash
-
-\# Clone the repo
-
-git clone https://github.com/Shrawani-09/bank-churn-prediction.git
-
-cd bank-churn-prediction
-
-
-
-\# Install dependencies
-
-pip install -r requirements.txt
-
-
-
-\# Run the app
-
-streamlit run app.py
-
-```
-
-
-
-\## 💡 Business Impact
-
-Using this model, a bank can:
-
-\- \*\*Identify\*\* the top 20% highest-risk customers each month
-
-\- \*\*Intervene\*\* with targeted retention offers before they leave
-
-\- \*\*Save\*\* an estimated $174,000 per month (based on 174 churners caught × $1,000 avg customer value)
-
-\- \*\*Reduce\*\* wasted retention budget by targeting only flagged customers
-
+    git clone https://github.com/Shrawani-09/bank-churn-prediction.git
+    cd bank-churn-prediction
+    pip install -r requirements.txt
+    streamlit run app.py
